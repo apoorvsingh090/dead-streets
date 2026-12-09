@@ -17,10 +17,10 @@ npm run dev
 
 Open the local URL printed by Vite (usually `http://localhost:5173`).
 
-**GitHub Pages:** `.github/workflows/pages.yml` builds and deploys `dist/`
-on every push to `main` (vite `base: "./"` makes the build sub-path safe).
-One-time setup by the repo owner: **Settings → Pages → Source: GitHub
-Actions**. Note `public/models/zombie.glb` (~5 MB) is committed directly;
+**Play online: https://apoorvsingh090.github.io/dead-streets/**
+`.github/workflows/pages.yml` builds and deploys `dist/` on every push to
+`main` (vite `base: "./"` makes the build sub-path safe; Pages enabled via
+API with `build_type=workflow`). Note `public/models/zombie.glb` (~5 MB) is committed directly;
 for a bigger asset set, move models to GitHub Releases or Git LFS.
 
 Pick a difficulty (**Civilian / Survivor / Nightmare**), click **Enter the Street** to begin. Mouse capture is required for aiming. The game is designed for desktop Chrome, Edge, or Firefox with mouse and keyboard.
