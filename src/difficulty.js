@@ -29,7 +29,11 @@ export const DIFFICULTY_KEY = "dead-streets:difficulty";
 
 export function safeStoredDifficulty() {
   try {
-    return localStorage.getItem(DIFFICULTY_KEY) ?? "survivor";
+    const raw = localStorage.getItem(DIFFICULTY_KEY);
+    // Validate membership: a corrupted/foreign value must fall back, not
+    // propagate into DIFFICULTIES[...] lookups (callers guard today, but
+    // this function's contract is to return a real difficulty id).
+    return raw && DIFFICULTIES[raw] ? raw : "survivor";
   } catch {
     return "survivor";
   }

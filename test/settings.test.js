@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { isBetterRun, formatBestLine, loadBool } from "../src/settings.js";
+import { isBetterRun, formatBestLine, loadBool, loadBest } from "../src/settings.js";
 
 describe("isBetterRun", () => {
   it("prefers wins over losses", () => {
@@ -38,6 +38,30 @@ describe("formatBestLine", () => {
     expect(formatBestLine({ victory: false, kills: 3, time: NaN })).toBe(
       "BEST FELL — 3 KILLS IN 0:00 (SURVIVOR)"
     );
+  });
+});
+
+describe("loadBest difficulty validation", () => {
+  it("falls back to survivor for an unknown stored difficulty", () => {
+    globalThis.localStorage = {
+      getItem: () => JSON.stringify({ victory: true, kills: 7, time: 61, difficulty: "hard" }),
+    };
+    try {
+      expect(loadBest().difficulty).toBe("survivor");
+    } finally {
+      delete globalThis.localStorage;
+    }
+  });
+
+  it("keeps a valid stored difficulty", () => {
+    globalThis.localStorage = {
+      getItem: () => JSON.stringify({ victory: true, kills: 7, time: 61, difficulty: "nightmare" }),
+    };
+    try {
+      expect(loadBest().difficulty).toBe("nightmare");
+    } finally {
+      delete globalThis.localStorage;
+    }
   });
 });
 

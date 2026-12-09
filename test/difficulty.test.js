@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { DIFFICULTIES } from "../src/difficulty.js";
+import { DIFFICULTIES, safeStoredDifficulty } from "../src/difficulty.js";
 
 describe("DIFFICULTIES", () => {
   it("defines three ordered tiers with sane scales", () => {
@@ -10,6 +10,23 @@ describe("DIFFICULTIES", () => {
       expect(d.healthScale).toBeGreaterThan(0);
       expect(d.speedScale).toBeGreaterThan(0);
       expect(d.spawnScale).toBeGreaterThan(0);
+    }
+  });
+
+  it("safeStoredDifficulty falls back on garbage, passes valid values", () => {
+    // No localStorage in this env -> default.
+    expect(safeStoredDifficulty()).toBe("survivor");
+    globalThis.localStorage = { getItem: () => "hard" };
+    try {
+      expect(safeStoredDifficulty()).toBe("survivor");
+    } finally {
+      delete globalThis.localStorage;
+    }
+    globalThis.localStorage = { getItem: () => "nightmare" };
+    try {
+      expect(safeStoredDifficulty()).toBe("nightmare");
+    } finally {
+      delete globalThis.localStorage;
     }
   });
 

@@ -1,4 +1,5 @@
 import { clamp } from "./utils.js";
+import { DIFFICULTIES } from "./difficulty.js";
 
 export const BEST_KEY = "dead-streets:best";
 
@@ -59,7 +60,10 @@ export function loadBest() {
       victory: Boolean(parsed.victory),
       kills: parsed.kills,
       time: Number.isFinite(parsed.time) ? parsed.time : 0,
-      difficulty: typeof parsed.difficulty === "string" ? parsed.difficulty : "survivor",
+      difficulty:
+        typeof parsed.difficulty === "string" && DIFFICULTIES[parsed.difficulty]
+          ? parsed.difficulty
+          : "survivor",
     };
   } catch {
     return null;
